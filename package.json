@@ -2,6 +2,15 @@
     "name": "@rymi/react",
     "version": "1.0.0",
     "description": "React provider and hook for Rymi voice agents over WebRTC",
+    "homepage": "https://docs.rymi.live/api/sdk-react",
+    "keywords": [
+        "react",
+        "react-hook",
+        "voice-ai",
+        "voice-agent",
+        "webrtc",
+        "rymi"
+    ],
     "license": "MIT",
     "type": "module",
     "repository": {
