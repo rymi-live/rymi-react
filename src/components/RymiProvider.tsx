@@ -4,7 +4,9 @@ import { ConnectionState, RoomEvent, type AudioCaptureOptions, type Participant,
 
 import {
     EMPTY_TRANSCRIPT,
+    SECRET_KEY_IN_BROWSER_MESSAGE,
     applyTranscriptPacket,
+    isRymiSecretKey,
     markAgentSpeaking,
     parseTranscriptPacket,
     type LiveTranscript,
@@ -84,6 +86,7 @@ export interface RymiProviderProps {
  * Wraps your application or component inside a LiveKit Room natively connected to the Rymi Gateway.
  */
 export function RymiProvider({ serverUrl, token, connect = true, audio = true, audioCaptureDefaults, children }: RymiProviderProps) {
+    if (isRymiSecretKey(token)) throw new Error(SECRET_KEY_IN_BROWSER_MESSAGE);
     const roomOptions = useMemo<RoomOptions>(() => ({
         audioCaptureDefaults: { ...ECHO_CANCELLING_AUDIO_DEFAULTS, ...audioCaptureDefaults },
     }), [audioCaptureDefaults]);
